@@ -4,6 +4,8 @@ Modelo de classificação probabilística para estimar quais clientes têm maior
 
 **Resultado em validação interna:** log loss **0,2332** e ROC-AUC **0,9189** em cinco dobras agrupadas por perfil aproximado, não por linha.
 
+**Reprodução:** [guia passo a passo](REPRODUCAO.md), [métricas por dobra](resultados/validacao_pareada.csv) e [métricas agregadas](resultados/validacao_agregada.csv). O gráfico pode ser reconstruído com os dados públicos deste repositório; o treino do modelo, ainda não.
+
 ## Da pergunta ao modelo (CRISP-DM)
 
 1. **Entendimento do problema.** Em vez de classificar diretamente alguém como “em risco”, estimar a probabilidade do evento. Isso separa a previsão da escolha de um limiar, que dependeria do custo de cada ação.
@@ -34,6 +36,10 @@ Comparação pareada no mesmo conjunto histórico de desenvolvimento, com aproxi
 | Modelo selecionado | 0,233234 | 0,918922 |
 | Ensemble alternativo de três CatBoost | 0,233947 | 0,918227 |
 
+As métricas da tabela foram calculadas reunindo as previsões de todas as dobras, não fazendo a média das cinco métricas.
+
+![Comparação pareada em cinco dobras: quatro vitórias em log loss e cinco em ROC-AUC](resultados/validacao_pareada.svg)
+
 O modelo selecionado teve menor log loss em **4 de 5 dobras** e maior ROC-AUC em **5 de 5**. O ensemble alternativo parecia promissor em outro recorte, mas não melhorou o modelo quando os dois foram avaliados nos mesmos dados. Essa foi a razão para manter o modelo anterior.
 
 O **log loss** penaliza probabilidades muito confiantes quando a previsão está errada. A **ROC-AUC** mede a capacidade de ordenar um caso positivo acima de um negativo. A comparação é retrospectiva, em dados de desenvolvimento utilizados durante a exploração; não é um teste externo independente, não é a pontuação do ranking e não demonstra desempenho em produção.
@@ -50,4 +56,4 @@ No [recorte público verificado em 22/12/2026](https://zindi.world/competitions/
 
 Case desenvolvido no [Financial Stress Prediction Challenge](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01). A competição é o contexto; o foco deste case é mostrar como transformar históricos financeiros em previsões probabilísticas, evitar vazamento entre perfis e comparar modelos sob o mesmo protocolo.
 
-Esta versão documenta a metodologia e os resultados agregados. Não inclui dados, registros individuais, identificadores, previsões, pesos treinados, notebooks ou código da submissão.
+Esta versão documenta a metodologia e inclui os resultados agregados, o gráfico e um guia que separa o que já pode ser reproduzido do que ainda depende de arquivos não publicados. Não inclui dados, registros individuais, identificadores, previsões, pesos treinados, notebooks ou código da submissão.
