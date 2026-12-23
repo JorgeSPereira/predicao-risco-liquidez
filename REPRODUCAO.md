@@ -54,7 +54,7 @@ Baixe os arquivos pela [aba Data da edição](https://zindi.world/competitions/f
 | CatBoost | 1.2.10 |
 | LightGBM | 4.6.0 |
 
-Essa é a referência do ambiente observado, não uma garantia de treino idêntico só pela instalação das bibliotecas. Para uma distribuição executável ainda faltam os notebooks sanitizados de EDA, treino e verificação, os auxiliares e dependências necessários, um caminho testado que elimine os arquivos intermediários e a revisão das [regras de publicação da competição](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01). Nenhum dado individual, previsão ou arquivo de submissão é distribuído aqui.
+Essa é a referência do ambiente observado, não uma garantia de treino idêntico só pela instalação das bibliotecas. Para uma distribuição executável ainda faltam a revisão dos notebooks e auxiliares para publicação, a empacotagem das dependências e a confirmação das [regras de publicação da competição](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01). Nenhum dado individual, previsão ou arquivo de submissão é distribuído aqui.
 
 ## Como será validado o pacote de inferência
 
