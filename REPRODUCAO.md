@@ -20,6 +20,18 @@ O gráfico do README parte de [cinco resultados por dobra](resultados/validacao_
 
 Para obter os números principais **0,233234 / 0,918922** do zero, é necessário reunir os pares de rótulo e probabilidade previstos fora de dobra e calcular log loss e ROC-AUC uma única vez sobre as 32 mil observações de desenvolvimento. Os pares individuais não são publicados. A ROC-AUC agregada inclui comparações entre casos de dobras diferentes; não é a média das ROC-AUCs por dobra. Nenhum desses resultados é do teste oficial.
 
+## Arquivos oficiais e ponto de partida
+
+Baixe os arquivos pela [aba Data da edição](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01/data), conforme o acesso e os termos da plataforma. O repositório aponta para a origem; não hospeda cópias.
+
+| Arquivo | Uso |
+| --- | --- |
+| `Train.csv` | 40.000 linhas rotuladas no treino histórico do modelo-base. Um recorte fixo de 32.000 linhas de desenvolvimento alimentou as cinco dobras de validação agrupadas por perfil aproximado e o ajuste residual. |
+| `Test.csv` | 30.000 linhas sem rótulo para inferência da competição; não entram na avaliação interna. |
+| `SampleSubmission.csv` | Referência da ordem e do formato das previsões; não é usado como dado de treinamento. |
+
+**Onde o trabalho parou:** o modelo selecionado é a combinação de modelos tabulares com correção de probabilidades descrita no README. A comparação de desenvolvimento foi refeita em cinco dobras; a inferência histórica foi verificada a partir de uma previsão intermediária arquivada. O próximo marco é recalcular essa previsão com os dados oficiais e comprovar o mesmo resultado final em ambiente limpo, antes de oferecer o treino para terceiros. Para propor melhorias, preserve primeiro a referência, compare nas mesmas partições e reporte log loss e ROC-AUC separadamente. Não trate a validação de desenvolvimento como novo teste independente.
+
 ## Reprodução integral: ordem de execução
 
 **Status: este repositório ainda não permite treinar o modelo selecionado do zero.** Não há script público de treino ou notebook executável da solução; os passos abaixo descrevem a ordem e os insumos necessários, não um comando que já funcione.
