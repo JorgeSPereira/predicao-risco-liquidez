@@ -4,7 +4,7 @@ Modelo de classificação probabilística para estimar quais clientes têm maior
 
 **Resultado em validação interna:** log loss **0,2332** e ROC-AUC **0,9189** em cinco dobras agrupadas por perfil aproximado, não por linha.
 
-**Reprodução:** [guia passo a passo](REPRODUCAO.md), [métricas por dobra](resultados/validacao_pareada.csv) e [métricas agregadas](resultados/validacao_agregada.csv). O gráfico pode ser reconstruído com os dados públicos deste repositório; o treino do modelo, ainda não.
+**Reprodução:** [guia passo a passo](REPRODUCAO.md), [métricas por dobra](resultados/validacao_pareada.csv) e [métricas agregadas](resultados/validacao_agregada.csv). O gráfico pode ser reconstruído com os arquivos públicos deste repositório; a inferência e o treino do modelo ainda não estão disponíveis. O guia documenta o que falta para liberar um pacote testado.
 
 ## Da pergunta ao modelo (CRISP-DM)
 
@@ -51,6 +51,18 @@ Depois das comparações de validação e engenharia de variáveis, o trabalho v
 ### Distância no placar público
 
 No [recorte público verificado em 22/12/2026](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01/leaderboard), a melhor submissão marcou **0,738746**, em **97º**. Faltavam **0,001254** para a meta de 0,74. O primeiro lugar aparecia com **0,783699**, uma diferença de **0,044953**; o segundo, com **0,746831**, estava **0,008085** à frente. A proximidade de 0,74 não era proximidade do líder. O placar usa um escore composto de log loss (60%) e ROC-AUC (40%) e não é comparável diretamente aos valores internos da tabela. É um recorte datado, não o resultado final.
+
+## Aplicações em outros projetos financeiros
+
+O que vale reaproveitar é o desenho do problema: definir **o evento, quem ou o que é previsto, o instante da previsão e a janela futura**; montar atributos disponíveis naquele instante; comparar com uma referência acessível; e decidir como usar a previsão só depois de testar a qualidade dela. Não é recomendável transportar os pesos ou o limiar do desafio.
+
+| Outro caso | Como adaptar | Como saber se ajuda |
+| --- | --- | --- |
+| **Atraso no pagamento** | Prever a chance de entrar em atraso nos próximos 30 dias por contrato. Usar atrasos anteriores e histórico de pagamento disponível na data da previsão, nunca o pagamento ocorrido depois dela. | Usar um período posterior para validação, controlar repetição de clientes e checar calibração e capacidade de detectar casos na capacidade real de atendimento. Não converter o escore automaticamente em recusa. |
+| **Falta de caixa em uma operação** | Prever risco de insuficiência de saldo em 7 ou 30 dias por unidade. Usar entradas, saídas, sazonalidade, calendário e compromissos já conhecidos no corte. | Fazer testes retrospectivos com janelas móveis. Comparar com regras simples de estoque ou saldo e medir faltas evitáveis versus custo de manter caixa extra. |
+| **Risco de descasamento em contas a receber** | Prever chance de uma fatura não liquidar até a data planejada. Usar prazo, regularidade do pagador e concentração da carteira; somar valores ponderados pela probabilidade para estimar caixa esperado. | Comparar com o plano de recebimentos e com uma regra histórica. Medir calibração e erro de caixa agregado; testar a sensibilidade à concentração e a atrasos correlacionados. |
+
+**O aprendizado do case:** uma melhoria que só aparece em um recorte não basta. Mantenha partições comparáveis, teste em datas posteriores quando houver timestamp confiável e monitore calibração, cobertura e mudança no perfil dos dados. Para decisões sobre pessoas, valide também desempenho por grupos relevantes quando permitido e mantenha revisão humana. Os exemplos são propostas de adaptação, não aplicações já validadas.
 
 ## Contexto e escopo
 
