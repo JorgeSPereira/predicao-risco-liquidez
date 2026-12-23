@@ -1,6 +1,16 @@
 # Guia de reprodução
 
-## O que já pode ser reproduzido
+## O que dá para rodar hoje
+
+| Objetivo | Estado |
+| --- | --- |
+| Conferir a comparação por dobra e recriar o gráfico | Disponível com os CSVs do repositório; não exige conta nem dados de clientes |
+| Rodar inferência com os pesos exatos | Não disponível publicamente; exige o pacote de inferência e o esquema de entrada |
+| Retreinar do zero e reproduzir o escore da competição | Não disponível; exige dados autorizados, notebooks, partições originais e validação sem cache |
+
+**Ponto de atenção:** carregar os pesos e rodar uma previsão não é a mesma coisa que reconstruir o treinamento. A igualdade entre as duas cadeias precisa ser demonstrada separadamente.
+
+## Conferir os resultados publicados
 
 O gráfico do README parte de [cinco resultados por dobra](resultados/validacao_pareada.csv). A tabela usa [métricas calculadas sobre todas as previsões fora de dobra reunidas](resultados/validacao_agregada.csv). Não é preciso baixar dados de clientes para auditar o gráfico, mas o CSV por dobra não contém o necessário para recalcular as métricas agregadas.
 
@@ -10,7 +20,7 @@ O gráfico do README parte de [cinco resultados por dobra](resultados/validacao_
 
 Para obter os números principais **0,233234 / 0,918922** do zero, é necessário reunir os pares de rótulo e probabilidade previstos fora de dobra e calcular log loss e ROC-AUC uma única vez sobre as 32 mil observações de desenvolvimento. Os pares individuais não são publicados. A ROC-AUC agregada inclui comparações entre casos de dobras diferentes; não é a média das ROC-AUCs por dobra. Nenhum desses resultados é do teste oficial.
 
-## Como o treino precisaria ser reproduzido
+## Reprodução integral: ordem de execução
 
 **Status: este repositório ainda não permite treinar o modelo selecionado do zero.** Não há script público de treino ou notebook executável da solução; os passos abaixo descrevem a ordem e os insumos necessários, não um comando que já funcione.
 
@@ -33,3 +43,17 @@ Para obter os números principais **0,233234 / 0,918922** do zero, é necessári
 | LightGBM | 4.6.0 |
 
 Essa é a referência do ambiente observado, não uma garantia de treino idêntico só pela instalação das bibliotecas. Para uma distribuição executável ainda faltam os notebooks sanitizados de EDA, treino e verificação, os auxiliares e dependências necessários, um caminho testado que elimine os arquivos intermediários e a revisão das [regras de publicação da competição](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-11-01). Nenhum dado individual, previsão ou arquivo de submissão é distribuído aqui.
+
+## Como será validado o pacote de inferência
+
+O binário do estimador, sozinho, não reproduz a solução. O pacote precisa trazer o modelo-base e as demais peças efetivamente usadas: transformação de entrada, ordem e tipos das colunas, tratamento de valores ausentes, configuração de ambiente e ajuste de probabilidade. Se alguma parte da cadeia não estiver serializada, deve ser reconstruída e testada antes de rotular o pacote como reproduzível.
+
+Critérios de aceite para uma eventual distribuição:
+
+- **Entrada documentada:** esquema versionado com tipos, unidades, datas de referência, categorias desconhecidas e tratamento de ausências. Um exemplo artificial, claramente identificado, pode testar a interface sem expor clientes; ele não comprova o escore.
+- **Inferência em ambiente limpo:** gerar probabilidades finitas no intervalo [0, 1] sem depender de cache pessoal ou de CSV de predições arquivado. Validar número e ordem das linhas; testar a igualdade com uma referência mantida localmente, em tolerância declarada.
+- **Treino em ambiente limpo:** fixar versões e sementes, reconstruir as mesmas cinco dobras, ajustar transformações e correções só nos dados permitidos em cada dobra e conferir métricas por dobra e reunidas. Reportar qualquer diferença em vez de prometer igualdade entre ambientes.
+- **Empacotamento:** registrar versão, origem e integridade do artefato. Revisar também metadados, tabelas auxiliares e vocabulários aprendidos; não incluir base bruta, identificadores, previsões individuais, segredos ou caminhos locais.
+- **Publicação:** as [regras gerais da Zindi](https://zindi.world/rules) exigem que código compartilhado esteja acessível aos participantes na plataforma e que a redistribuição de dados siga a regra da edição. Não presumimos que isso conceda permissão para distribuir o artefato treinado. Ele fica fora deste repositório até confirmar as condições da edição e revisar o conteúdo do pacote.
+
+Para aplicar o método a outro problema sem reutilizar pesos nem dados da competição, veja [Aplicações em outros projetos financeiros](README.md#aplicações-em-outros-projetos-financeiros).
